@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carolina Kaechele · Portfolio</title>
+<meta name="description" content="Carolina Kaechele: más de 20 años en RRHH y nóminas, desarrollo de aplicaciones, IA aplicada y protección de datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* VOICE: profesional y cercana; una persona con oficio que ahora también programa.
+   IDEA: un recibo de nómina de su propio perfil (ella diseñó un software de nóminas).
+   PICTURE: el recibo, con borde perforado, cifras tabulares y sello violeta.
+   COLOUR+TYPE: los de su banner de LinkedIn: azul marino #0A1A2F, dorado #D4A853, blanco; Cardo en títulos + Schibsted Grotesk.
+   LAYOUT: héroe a dos columnas, proyectos como índice en filas, bandas lila alternas, todo alineado a la izquierda. */
+:root{color-scheme:dark;
+--paper:#0a1a2f;--ink:#eef1f6;--violet:#d4a853;--violet-strong:#d4a853;--on-gold:#0a1a2f;
+--lila:#11284a;--grey:#c3ccd9;--rule:#223a5c;--slip:#0f2138}
+html[lang=es] .ca,html[lang=ca] .es{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:300px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 Montserrat,"Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.04;text-wrap:balance;letter-spacing:-.02em}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:0}
+h2{font-size:clamp(36px,4.8vw,56px);font-weight:300;color:var(--violet)}
+h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+a{color:var(--violet);text-underline-offset:3px}
+p{margin:0}
+.band{padding:clamp(56px,8vw,112px) max(3vw,18px)}
+.wrap{max-width:none;margin:0}
+.sub{color:var(--grey);max-width:60ch;margin-top:12px;font-size:15px;font-weight:300}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
+.rows,.fp,.about,.exp{background:radial-gradient(120% 70% at 50% 0%,#d4a8530f 0%,#d4a85300 60%),#0b1c33!important;box-shadow:0 34px 70px -22px #000000e6,0 10px 24px -12px #000000b3,inset 0 1px 0 #ffffff1c,inset 0 -30px 60px -40px #00000099}
+.rows,.fp{transition:transform .35s ease,box-shadow .35s ease}
+.rows:hover,.fp:hover{transform:translateY(-3px);box-shadow:0 44px 80px -22px #000000f2,0 14px 30px -12px #000000c0,inset 0 1px 0 #ffffff24,inset 0 -30px 60px -40px #00000099}
+.rows,.fp{border:1px solid #d4a8535c}
+.about,.exp{border-block:1px solid #d4a8534d}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:10px max(3vw,18px);max-width:none}
+.me{justify-self:start;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);text-decoration:none}
+.me .dot{margin:0 .5em}
+.right{justify-self:end;display:flex;align-items:center;gap:8px 14px}
+@media(max-width:600px){.me .dot,.me .pf{display:none}}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+@media(max-width:600px){.links{display:none}}
+.links a{flex:none;color:var(--grey);text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px;font-weight:500}
+.links a:hover{color:var(--violet);background:var(--lila)}
+.lang{display:flex;border:1.5px solid var(--rule);border-radius:10px;padding:2px}
+.lang button{font:inherit;font-size:15px;font-weight:700;border:0;background:none;color:var(--grey);padding:7px 12px;border-radius:7px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--violet-strong);color:var(--on-gold)}
+</style>
+<nav aria-label="Secciones">
+  <div class="wrap">
+    <a class="me" href="#inicio">Carolina Kaechele<span class="dot" aria-hidden="true">·</span><span class="pf">Portfolio</span></a>
+    <div class="right">
+    <div class="links">
+      <a href="#proyectos"><span class="es">Proyectos</span><span class="ca">Projectes</span></a>
+      <a href="#formacion"><span class="es">Formación</span><span class="ca">Formació</span></a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="ca">Contacte</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma">
+      <button type="button" data-l="es" aria-pressed="true">ES</button>
+      <button type="button" data-l="ca" aria-pressed="false">CA</button>
+    </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{position:sticky;top:61px;z-index:9;overflow:hidden;background:linear-gradient(180deg,#0e2036e6 0%,#0a1a2fe6 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #d4a85340;box-shadow:0 10px 24px -18px #000a}
+@media(max-width:700px){.hero{position:relative;top:auto}}
+.hero{transition:background-color .35s,backdrop-filter .35s,box-shadow .35s}
+.hbg{transition:opacity .35s}
+.hero.see{background:linear-gradient(180deg,#0e2036bf 0%,#0a1a2fbf 100%);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 18px 30px -14px #000c,0 6px 10px -6px #0008}
+.hero.see .hbg{opacity:.55}
+.hero .wrap{z-index:1}
+.hero h1,.hero .who,.hero .intro{text-shadow:0 0 22px #06111f,0 0 8px #06111f}
+.hero .intro{color:var(--ink)}
+.hbg{position:absolute;inset:0;background:url(img/hero.webp) center 60%/cover no-repeat;opacity:.95;pointer-events:none}
+
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1a2fcc 0%,#0a1a2f00 55%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;max-width:none;margin:0}
+.hero.band{padding:clamp(34px,3.8vw,54px) max(3vw,18px)}
+
+.hero h1{max-width:none}
+.hero h1{font-size:clamp(46px,6.6vw,92px);font-weight:300;letter-spacing:0;line-height:1;color:var(--violet)}
+.hero .tag{margin-top:18px;padding-top:16px;border-top:1px solid #d4a85399;display:inline-block;font-size:clamp(13px,1.3vw,16px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-shadow:0 0 12px #06111f}
+.hero .tag i{font-style:normal;color:var(--violet);margin:0 .7em}
+.hero .who{font-size:20px;font-weight:600;margin-top:28px}
+.hero .intro{color:var(--ink);max-width:44ch;margin-top:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+
+
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:17px}
+.btn.pri{background:var(--violet-strong);color:var(--on-gold)}
+.btn.pri:hover{background:#e3bd6e}
+.btn.sec{border:2px solid var(--violet);color:var(--violet);background:color-mix(in srgb,var(--paper) 80%,transparent)}
+.btn.sec:hover{background:var(--lila)}
+</style>
+<header class="hero band" id="inicio">
+  <div class="hbg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1>People &amp; Technology</h1>
+      <p class="tag">HR<i aria-hidden="true">·</i>Software Development<i aria-hidden="true">·</i>Data Protection</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.about{background:var(--lila)}
+.about.band{padding:clamp(28px,3.5vw,48px) max(3vw,18px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);max-width:none;margin:0;align-items:start}
+.about h2{font-size:clamp(26px,2.8vw,36px)}
+.about .txt p{font-size:17px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.about .txt p+p{margin-top:16px}
+.about .txt{max-width:64ch}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about band" id="sobre-mi">
+  <div class="wrap">
+    <h2><span class="es">De gestionar personas a construir sus herramientas</span><span class="ca">De gestionar persones a construir-ne les eines</span></h2>
+    <div class="txt">
+      <div class="es">
+        <p>Conozco Recursos Humanos (HR) desde dentro. Como analista funcional de un ERP, convertí las necesidades del equipo en requisitos, validé cambios y formé a los usuarios. En tecnología, desarrollo aplicaciones multiplataforma + IA y me formo en protección de datos. Mi objetivo es el mismo: que la tecnología sea una solución para las personas, no un problema más.</p>
+      </div>
+      <div class="ca">
+        <p>Conec els Recursos Humans (HR) des de dins. Com a analista funcional d'un ERP, vaig convertir les necessitats de l'equip en requisits, vaig validar canvis i vaig formar els usuaris. En tecnologia, desenvolupo aplicacions multiplataforma + IA i em formo en protecció de dades. El meu objectiu és el mateix: que la tecnologia sigui una solució per a les persones, no un problema més.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.filters button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.filters button:hover{border-color:var(--violet)}
+.filters button[aria-pressed=true]{background:var(--violet-strong);border-color:var(--violet-strong);color:var(--on-gold)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:28px}
+.feat:empty{display:none}
+.fp{display:grid;grid-template-rows:auto 1fr;border-radius:18px;overflow:hidden;background:var(--lila)}
+.fp .shot{height:clamp(120px,9vw,160px);background:#0f2138;position:relative;overflow:hidden;display:grid;place-items:center;border-bottom:1px solid #d4a85326}
+.fp .shot::before{content:"";position:absolute;inset:-8px;background:url(img/hero.webp) center 55%/cover no-repeat;opacity:.3;filter:blur(.8px);pointer-events:none}
+.fp .shot svg{position:relative;height:46%;width:auto;color:#d4a853;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.fp .b{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.fp p{color:var(--grey)}
+.ps b{color:var(--ink);font-weight:700}
+.ps+.ps{margin-top:6px}
+.status{align-self:flex-start;font-size:14px;font-weight:600;color:var(--violet);background:var(--paper);border-radius:99px;padding:3px 11px}
+.lk{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:4px}
+.lk a{font-weight:700;font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+.stk{font-size:15px;color:var(--grey)}
+.idx{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.grp{margin-top:40px}
+.gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-bottom:12px}
+.grp .gh h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,2.4vw,32px);font-weight:500;letter-spacing:0;color:var(--ink)}
+.gh>span{color:var(--grey);font-size:15px}
+.rows{list-style:none;margin:0;padding:6px clamp(16px,2.4vw,32px);background:var(--lila);border-radius:22px}
+.row+.row{border-top:1px solid color-mix(in srgb,var(--violet) 22%,transparent)}
+.rh{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0}
+.rh:focus-visible{outline:3px solid var(--violet);outline-offset:4px;border-radius:8px}
+.num{font-size:15px;font-weight:600;color:var(--grey);font-variant-numeric:tabular-nums}
+.tt{display:flex;flex-direction:column;gap:4px}
+.t{font-size:clamp(15px,1.2vw,17px);font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.3}
+.rh:hover .t,.row.open .t{color:var(--violet)}
+.tg{font-size:14px;color:var(--grey)}
+.rh .st{font-size:14px;font-weight:600;color:var(--violet);text-align:right;max-width:22ch}
+.rb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.row.open .rb{grid-template-rows:1fr}
+.rbi{overflow:hidden;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,44px);padding-left:64px;align-items:start}
+.row.open .rbi{padding-bottom:22px}
+.tx p{color:var(--grey);font-size:15px;line-height:1.55;max-width:52ch}
+.tx .mi{color:var(--ink);font-weight:600;margin-bottom:8px}
+.tx .lk{margin-top:10px}
+.pic{border-radius:14px;overflow:hidden;width:340px;height:190px;background:#0f2138;box-shadow:0 10px 24px -16px #000c;border:1px solid #d4a85333}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.ph{width:100%;height:100%;display:grid;place-items:center;position:relative}
+.ph::before{content:"";position:absolute;inset:-8px;background:url(img/hero.webp) center 55%/cover no-repeat;opacity:.3;filter:blur(.8px)}
+.ph svg{position:relative;height:34%;width:auto;color:#d4a853;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.rh{grid-template-columns:36px minmax(0,1fr)}.rh .st{grid-column:2;text-align:left}.rbi{grid-template-columns:minmax(0,1fr);padding-left:52px}.pic{width:100%;height:auto;aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.rb{transition:none}}
+.idx li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,.9fr);gap:12px 32px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.idx h3{font-size:22px}
+.idx .st{font-size:15px;color:var(--violet);font-weight:600;margin-top:4px}
+.idx p{color:var(--grey);font-size:15px}
+.idx .lk{margin-top:0;padding-top:0;flex-direction:column;gap:2px}
+@media(max-width:860px){.idx li{grid-template-columns:minmax(0,1fr);gap:8px}.idx .lk{flex-direction:row;gap:18px}}
+</style>
+<section class="band" id="proyectos">
+  <div class="wrap">
+    <h2><span class="es">Proyectos</span><span class="ca">Projectes</span></h2>
+    <div id="groups"></div>
+  </div>
+</section>
+
+<style>
+.exp{background:var(--lila)}
+.tl{list-style:none;margin:32px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;padding:24px 0;border-top:1px solid color-mix(in srgb,var(--violet) 25%,transparent)}
+.tl .when{font-weight:800;font-size:20px;color:var(--violet);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .org{color:var(--grey);font-weight:500;margin:4px 0 8px}
+.tl p{max-width:66ch}
+@media(max-width:640px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:36px;margin-top:32px}
+.col h3{padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:12px 0;border-bottom:1px solid var(--rule);font-weight:500}
+.col small{display:block;color:var(--grey);font-size:15px;font-weight:400;margin-top:2px}
+.goal{margin-top:56px;background:var(--violet-strong);color:var(--on-gold);border-radius:22px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center}
+.goal h3{font-size:clamp(26px,3vw,34px);font-weight:800}
+.goal p{color:#1b2c44;max-width:60ch}
+@media(max-width:760px){.goal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="formacion">
+  <div class="wrap">
+    <h2><span class="es">Formación</span><span class="ca">Formació</span></h2>
+    <div class="cols" id="edu"></div>
+  </div>
+</section>
+
+<style>
+.foot{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:40px max(3vw,18px);background:#0a1a2f;border-top:1px solid #d4a85340}
+.foot .fbg{position:absolute;inset:0;background:url(img/hero.webp) center 55%/cover no-repeat;opacity:.85;pointer-events:none}
+
+.foot>*:not(.fbg){position:relative;z-index:1}
+.foot small{font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#d4a853;text-shadow:0 0 10px #06111f}
+.soc{display:flex;gap:22px}
+.soc a{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#10243fe6;color:#d4a853;border:1px solid #d4a85355;box-shadow:0 4px 14px -8px #000c}
+.soc a:hover{background:#d4a853;color:#0a1a2f}
+.soc svg{width:26px;height:26px;fill:currentColor}
+</style>
+<footer class="foot" id="contacto">
+  <small>© 2026 Carolina Kaechele</small>
+  <div class="soc" role="group" aria-label="Redes">
+    <a href="https://www.linkedin.com/in/carolina-kaechele-707338235/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 4.892v6.299zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    <a href="https://github.com/carolina-kaechele" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+  </div>
+</footer>
+
+<script>
+{
+const GH='https://github.com/carolina-kaechele/';
+const ic={radar:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg>',doc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',box:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>',bot:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',msg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',db:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>',chart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>',paw:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>',compass:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>',bag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',list:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12h11"/><path d="M10 18h11"/><path d="M10 6h11"/><path d="M4 10h2"/><path d="M4 6h1v4"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>',hr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',call:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>',game:'<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>'};
+const IM={'RellenaPDF':'doc','Agente de inventario con IA':'box','Agente personal en Telegram':'bot','Habla con la Máquina':'msg','Auditoría de datos EduTrack':'db','StreamLoop, modelo de bajas':'chart','Les Meves Mascotes':'paw','Wanderlust Explorer':'compass','Verline, tienda online':'bag','Colas de turnos y triaje':'list'};
+const CATS=[['all','Todos','Tots'],['rrhh','RRHH','Recursos humans'],['ia','IA y agentes','IA i agents'],['datos','Datos','Dades'],['apps','Apps y web','Apps i web']];
+const P=[
+ {c:'rrhh',f:1,i:'radar',g:'own',img:'img/p/radar.webp',t:'Radar de empleo con IA',sh:['Reúne ofertas, las puntúa según mi perfil y prepara un CV adaptado que solo se envía con mi OK.','Reuneix ofertes, les puntua segons el meu perfil i prepara un CV adaptat que només s\'envia amb el meu OK.'],st:['En uso','En ús'],
+  pr:['Buscar trabajo obliga a revisar a diario muchos portales, adaptar el CV a cada oferta y llevar la cuenta de dónde te has postulado. Es mucho trabajo repetitivo y se escapan oportunidades.','Buscar feina obliga a revisar cada dia molts portals, adaptar el CV a cada oferta i portar el compte d\'on t\'has presentat. És molta feina repetitiva i s\'escapen oportunitats.'],
+  so:['Un radar que reúne las ofertas que encajan con mi perfil y las puntúa. Con un botón genera un CV y una carta adaptados sin inventar nada y, tras mi aprobación, envía la candidatura y la pasa a un tablero de seguimiento. Diseñado con criterios de RGPD y del Reglamento de IA.','Un radar que reuneix les ofertes que encaixen amb el meu perfil i les puntua. Amb un botó genera un CV i una carta adaptats sense inventar res i, després de la meva aprovació, envia la candidatura i la passa a un tauler de seguiment. Dissenyat amb criteris de l\'RGPD i del Reglament d\'IA.'],
+  k:'Claude (agentes y tareas programadas), automatización de navegador, generación de documentos, tablero de datos',d:'radar.html',dl:['Ver demo','Veure demo']},
+ {c:'rrhh',f:1,i:'hr',g:'edu',img:'img/p/nexova.webp',t:'Nexova, Talent Pipeline Tracker',sh:['Seguimiento de candidaturas por etapa, con filtros, notas y web pública de registro de talento.','Seguiment de candidatures per etapa, amb filtres, notes i web pública de registre de talent.'],pr:['Un equipo de selección que lleva muchas candidaturas a la vez pierde de vista en qué etapa está cada persona.','Un equip de selecció que porta moltes candidatures alhora perd de vista en quina etapa és cada persona.'],so:['Tracker del pipeline con filtros por estado y etapa, búsqueda y notas, con inicio de sesión, más web pública de registro de talento y API propia.','Tracker del pipeline amb filtres per estat i etapa, cerca i notes, amb inici de sessió, més web pública de registre de talent i API pròpia.'],st:['Bootcamp, en curso','Bootcamp, en curs'],
+  es:'Plataforma para una consultora de selección ficticia: web pública con registro de talento, backoffice interno, API propia con inicio de sesión y un tracker del pipeline de candidaturas con filtros, búsqueda y notas.',
+  ca:'Plataforma per a una consultora de selecció fictícia: web pública amb registre de talent, backoffice intern, API pròpia amb inici de sessió i un tracker del pipeline de candidatures amb filtres, cerca i notes.',
+  k:'Next.js, React, TypeScript, Tailwind, FastAPI, Astro, Jest, Playwright',r:'company-project-ai-engineering',d:'https://carolina-kaechele.github.io/company-project-ai-engineering/uis/website/index.html'},
+ {c:'apps',f:1,i:'call',g:'team',img:'img/p/homefix.webp',t:'Homefix Connect',sh:['Visita virtual de averías por videollamada y SMS automático al terminar. Mi parte: todo el backend.','Visita virtual d\'avaries per videotrucada i SMS automàtic en acabar. La meva part: tot el backend.'],pr:['Coordinar la reparación de una avería en un piso de alquiler exige muchos mensajes entre inquilina, técnica y gestora, y nadie sabe en qué estado está.','Coordinar la reparació d\'una avaria en un pis de lloguer demana molts missatges entre llogatera, tècnica i gestora, i ningú no sap en quin estat és.'],so:['Visita virtual por videollamada desde el navegador y, al terminar, SMS automático a la gestora y a la inquilina.','Visita virtual per videotrucada des del navegador i, en acabar, SMS automàtic a la gestora i a la llogatera.'],st:['En curso','En curs'],
+  es:'Visita virtual de averías en viviendas de alquiler: la inquilina y la técnica entran a una videollamada y, al terminar, la gestora y la inquilina reciben un SMS automático. Proyecto en equipo del programa de FemCoders Club con Vonage.',
+  ca:'Visita virtual d\'avaries en habitatges de lloguer: la llogatera i la tècnica entren a una videotrucada i, en acabar, la gestora i la llogatera reben un SMS automàtic. Projecte en equip del programa de FemCoders Club amb Vonage.',
+  k:'Node, Express, Prisma, PostgreSQL, React, TypeScript, Vonage Video y Messages API',rf:'https://github.com/femCodersClub-vonage-program/homefix-connect',d:'homefix/index.html',dl:['Ver demo','Veure demo']},
+ {c:'apps',f:1,i:'game',g:'own',img:'img/p/raco.webp',t:'El Racó dels Jocs',sh:['Portal de juegos en catalán para mi hija: sin anuncios, sin compras y sin datos personales.','Portal de jocs en català per a la meva filla: sense anuncis, sense compres i sense dades personals.'],pr:['Mi hija jugaba en un portal de juegos infantiles que mostraba anuncios para adultos, y no había forma de bloquearlos.','La meva filla jugava en un portal de jocs infantils que mostrava anuncis per a adults, i no hi havia manera de bloquejar-los.'],so:['Le hice su propio portal: juegos en catalán, sin anuncios, sin compras y sin pedir datos personales. Lo usa en casa y en el cole.','Li vaig fer el seu propi portal: jocs en català, sense anuncis, sense compres i sense demanar dades personals. El fa servir a casa i a l\'escola.'],st:['Publicado','Publicat'],
+  es:'Portal de juegos infantiles en catalán, estilo kawaii, sin anuncios, sin compras y sin pedir datos personales. Nueve juegos propios, de la respiración guiada a un hotel o un vestidor.',
+  ca:'Portal de jocs per a infants en català, estil kawaii, sense anuncis, sense compres i sense demanar dades personals. Nou jocs propis, de la respiració guiada a un hotel o un vestidor.',
+  k:'HTML, CSS, JavaScript, Canvas',r:'racodelsjocs',d:'https://carolina-kaechele.github.io/racodelsjocs/'},
+ {c:'rrhh',g:'own',t:'RellenaPDF',sh:['Rellena formularios PDF con un perfil guardado y los deja listos para firmar con certificado digital.','Omple formularis PDF amb un perfil desat i els deixa a punt per signar amb certificat digital.'],pr:['En cada trámite hay que escribir a mano los mismos datos en formularios PDF distintos y firmarlos uno a uno.','A cada tràmit cal escriure a mà les mateixes dades en formularis PDF diferents i signar-los un per un.'],so:['Rellena los formularios con un perfil guardado, localiza el certificado digital y deja cada documento listo para firmar.','Omple els formularis amb un perfil desat, localitza el certificat digital i deixa cada document a punt per signar.'],st:['En desarrollo','En desenvolupament'],
+  es:'Rellena formularios PDF con un perfil guardado, localiza el certificado digital y deja el documento listo para firmar.',
+  ca:'Omple formularis PDF amb un perfil desat, localitza el certificat digital i deixa el document a punt per signar.',
+  k:'Automatización, PDF, firma electrónica'},
+ {c:'ia',g:'edu',t:'Agente de inventario con IA',sh:['Un agente que entiende lenguaje natural y consulta o actualiza el stock a través de una API.','Un agent que entén llenguatge natural i consulta o actualitza l\'estoc a través d\'una API.'],pr:['La dueña de una tienda pequeña lleva el stock a mano y no sabe a tiempo qué se está agotando.','La propietària d\'una botiga petita porta l\'estoc a mà i no sap a temps què s\'està esgotant.'],so:['Un agente al que le habla en lenguaje natural y que consulta y actualiza el inventario a través de una API.','Un agent a qui parla en llenguatge natural i que consulta i actualitza l\'inventari a través d\'una API.'],st:['Bootcamp','Bootcamp'],
+  es:'La dueña de una tienda habla en lenguaje natural y el agente consulta y actualiza el stock. API REST con FastAPI y agente en Python puro con tool calling.',
+  ca:'La propietària d\'una botiga parla en llenguatge natural i l\'agent consulta i actualitza l\'estoc. API REST amb FastAPI i agent en Python pur amb tool calling.',
+  k:'Python, FastAPI, LLM',r:'inventory-agent'},
+ {c:'ia',g:'edu',t:'Agente personal en Telegram',sh:['Asistente de IA en servidor propio que crea documentos y eventos desde Telegram.','Assistent d\'IA en servidor propi que crea documents i esdeveniments des de Telegram.'],st:['Bootcamp','Bootcamp'],
+  es:'Asistente de IA en un servidor propio, accesible desde Telegram, que crea documentos en Google Docs y eventos en Calendar mediante MCP, con reglas de privacidad definidas.',
+  ca:'Assistent d\'IA en un servidor propi, accessible des de Telegram, que crea documents a Google Docs i esdeveniments a Calendar mitjançant MCP, amb regles de privadesa definides.',
+  k:'OpenClaw, VPS Ubuntu, MCP, LiteLLM',r:'openclaw-connection'},
+ {c:'ia',g:'edu',t:'Habla con la Máquina',sh:['Chat con un modelo de lenguaje vía Groq que muestra tokens y tiempo de respuesta.','Xat amb un model de llenguatge via Groq que mostra tokens i temps de resposta.'],st:['Bootcamp','Bootcamp'],
+  es:'Chat con un modelo de lenguaje real a través de la API de Groq que muestra tokens y tiempo de respuesta y guarda la conversación en el navegador.',
+  ca:'Xat amb un model de llenguatge real a través de l\'API de Groq que mostra tokens i temps de resposta i desa la conversa al navegador.',
+  k:'Next.js, TypeScript, API Groq',r:'chat-groq'},
+ {c:'datos',g:'edu',t:'Auditoría de datos EduTrack',sh:['Revisión de calidad de una tabla de matrículas, con correcciones documentadas.','Revisió de qualitat d\'una taula de matrícules, amb correccions documentades.'],st:['Bootcamp','Bootcamp'],
+  es:'Revisión de calidad de una tabla de matrículas: abandonos, registros sin responsable y cuentas de prueba, con correcciones y comprobación posterior documentadas.',
+  ca:'Revisió de qualitat d\'una taula de matrícules: abandonaments, registres sense responsable i comptes de prova, amb correccions i comprovació posterior documentades.',
+  k:'SQL',r:'edutrack-audit'},
+ {c:'datos',g:'edu',t:'StreamLoop, modelo de bajas',sh:['Ajuste de un clasificador de abandono de clientes con una métrica elegida por coste de negocio.','Ajust d\'un classificador d\'abandonament de clients amb una mètrica triada pel cost de negoci.'],st:['Bootcamp','Bootcamp'],
+  es:'Ajuste de un clasificador de abandono de clientes en dos fases, con la métrica F2 elegida según el coste de negocio.',
+  ca:'Ajust d\'un classificador d\'abandonament de clients en dues fases, amb la mètrica F2 triada segons el cost de negoci.',
+  k:'Python, scikit-learn, Jupyter',r:'streamloop-churn-model-tuning'},
+ {c:'apps',g:'edu',t:'Les Meves Mascotes',sh:['App móvil en catalán con la ficha y el historial de salud de cada animal.','App mòbil en català amb la fitxa i l\'historial de salut de cada animal.'],pr:['En las protectoras de animales, el control de vacunas y desparasitaciones se lleva a mano en un bloc de notas, y es fácil que algo se pierda o se pase la fecha.','A les protectores d\'animals, el control de vacunes i desparasitacions es porta a mà en una llibreta, i és fàcil que alguna cosa es perdi o passi la data.'],so:['App móvil en catalán con la ficha y el historial de salud de cada animal, con inicio de sesión y datos en la nube.','App mòbil en català amb la fitxa i l\'historial de salut de cada animal, amb inici de sessió i dades al núvol.'],st:['Curso Flutter CIFO','Curs Flutter CIFO'],
+  es:'App móvil en catalán para registrar mascotas con inicio de sesión, ficha e historial y datos en la nube.',
+  ca:'App mòbil en català per registrar mascotes amb inici de sessió, fitxa i historial i dades al núvol.',
+  k:'Flutter, Dart, Firebase',r:'les-meves-mascotes'},
+ {c:'apps',g:'edu',t:'Wanderlust Explorer',sh:['Explorador de 100 experiencias de viaje con búsqueda y filtros en tiempo real.','Explorador de 100 experiències de viatge amb cerca i filtres en temps real.'],st:['Bootcamp','Bootcamp'],
+  es:'Explorador de 100 experiencias de viaje con búsqueda en tiempo real y filtros, sin recargar la página.',
+  ca:'Explorador de 100 experiències de viatge amb cerca en temps real i filtres, sense recarregar la pàgina.',
+  k:'Next.js, React, TypeScript',r:'nextjs-wanderlust-explorer'},
+ {c:'apps',g:'edu',img:'img/p/verline.webp',t:'Verline, tienda online',sh:['Prototipo de tienda online: catálogo con filtros, ficha de producto y carrito.','Prototip de botiga en línia: catàleg amb filtres, fitxa de producte i cistella.'],st:['Bootcamp, publicado','Bootcamp, publicat'],
+  es:'Prototipo responsive de e-commerce: portada, catálogo con filtros por categoría y talla, ficha de producto y carrito.',
+  ca:'Prototip responsive de botiga en línia: portada, catàleg amb filtres per categoria i talla, fitxa de producte i cistella.',
+  k:'HTML, CSS',r:'Proyecto3_CarolinaK',d:'https://carolina-kaechele.github.io/Proyecto3_CarolinaK/'},
+ {c:'apps',g:'edu',t:'Colas de turnos y triaje',sh:['Dos gestores de colas para terminal: turnos de una sucursal y triaje de urgencias.','Dos gestors de cues per a terminal: torns d\'una sucursal i triatge d\'urgències.'],st:['Bootcamp','Bootcamp'],
+  es:'Dos gestores de colas para terminal: turnos por servicio en una sucursal bancaria y triaje de urgencias por prioridad.',
+  ca:'Dos gestors de cues per a terminal: torns per servei en una sucursal bancària i triatge d\'urgències per prioritat.',
+  k:'Python',r:'branch-queue',r2:'triage-queue'}
+];
+const EDU=[
+ ['RRHH y gestión','Recursos humans i gestió',[
+  ['ADGD0208 Gestión integrada de RRHH, nivel 3','ADGD0208 Gestió integrada de RH, nivell 3','Acreditado por experiencia, Generalitat 2026','Acreditat per experiència, Generalitat 2026'],
+  ['Analista de Recursos Humanos','Analista de Recursos Humans','Título argentino, homologación en trámite','Títol argentí, homologació en tràmit'],
+  ['Nóminas y gestión de RRHH','Nòmines i gestió de RH','SEPE, 2024','SEPE, 2024'],
+  ['Scrum','Scrum','Certificación ICF, 2024','Certificació ICF, 2024'],
+  ['PRL básico 60 h y PRL 20 h construcción','PRL bàsic 60 h i PRL 20 h construcció','','']]],
+ ['Tecnología','Tecnologia',[
+  ['CFGS Desarrollo de Aplicaciones Multiplataforma','CFGS Desenvolupament d\'Aplicacions Multiplataforma','Linkia FP e IOC','Linkia FP i IOC'],
+  ['Bootcamp AI Engineering','Bootcamp AI Engineering','4Geeks Academy: LangGraph, RAG, FastAPI, Docker, n8n','4Geeks Academy: LangGraph, RAG, FastAPI, Docker, n8n'],
+  ['Apps iOS y Android con Flutter','Apps iOS i Android amb Flutter','CIFO La Violeta, 240 h, 2026','CIFO La Violeta, 240 h, 2026'],
+  ['Prácticas: app Android con Kotlin','Pràctiques: app Android amb Kotlin','2026','2026']]],
+ ['Seguridad y datos','Seguretat i dades',[
+  ['Respuesta a Incidentes de Ciberseguridad, 86 h','Resposta a Incidents de Ciberseguretat, 86 h','La Salle, Consorci 2026, aprobado','La Salle, Consorci 2026, aprovat']]],
+ ['Idiomas y herramientas','Idiomes i eines',[
+  ['Español nativo','Castellà natiu','',''],
+  ['Catalán B1','Català B1','B2 previsto en abril de 2027','B2 previst l\'abril del 2027'],
+  ['Inglés','Anglès','Preparando el B2','Preparant el B2'],
+  ['Excel avanzado, Dynamics, Holded','Excel avançat, Dynamics, Holded','',''],
+  ['Claude y otras IA','Claude i altres IA','Análisis y automatización diaria','Anàlisi i automatització diària']]]
+];
+const T=[
+ ['2026','Desarrollo de aplicaciones, prácticas','Desenvolupament d\'aplicacions, pràctiques','Empresa de sistemas de control de presencia','Empresa de sistemes de control de presència','Desarrollo de una aplicación Android con Kotlin dentro del CFGS de DAM.','Desenvolupament d\'una aplicació Android amb Kotlin dins del CFGS de DAM.'],
+ ['2025–2026','Data entry y seguimiento de incidencias','Data entry i seguiment d\'incidències','General Electric','General Electric','Registro en Microsoft Dynamics y control de incidencias en Excel, haciendo de enlace entre el sistema del cliente y el de la empresa.','Registre a Microsoft Dynamics i control d\'incidències a Excel, fent d\'enllaç entre el sistema del client i el de l\'empresa.'],
+ ['2021–2023','Administrativa','Administrativa','Sud Outdoors','Sud Outdoors','Facturación, cobros y pagos en Holded y preparación de los cierres trimestrales con la gestoría.','Facturació, cobraments i pagaments a Holded i preparació dels tancaments trimestrals amb la gestoria.'],
+ ['2015–2019','Recepción y administración','Recepció i administració','Hotel Costa Ushuaia','Hotel Costa Ushuaia','Atención al cliente, facturación, proveedores y control en Excel vinculado al ERP del hotel.','Atenció al client, facturació, proveïdors i control a Excel vinculat a l\'ERP de l\'hotel.'],
+ ['2000–2014','Responsable de RRHH','Responsable de recursos humans','Austral Organización Médica Integral, grupo de salud, construcción y transporte','Austral Organización Médica Integral, grup de salut, construcció i transport','Selección de ciclo completo, nóminas, absentismo y accidentes de trabajo, formación, evaluación del desempeño y clima laboral. Analista funcional del software interno de nóminas y custodia de documentación confidencial.','Selecció de cicle complet, nòmines, absentisme i accidents de treball, formació, avaluació de l\'acompliment i clima laboral. Analista funcional del programari intern de nòmines i custòdia de documentació confidencial.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const bi=(a,b)=>`<span class="es">${esc(a)}</span><span class="ca">${esc(b)}</span>`;
+const links=p=>`${p.d?`<a href="${p.d}">${bi(...(p.dl||['Ver en vivo','Veure en viu']))}</a>`:''}${p.r?`<a href="${GH+p.r}">${bi(p.r2?'Código turnos':'Código',p.r2?'Codi torns':'Codi')}</a>`:''}${p.rf?`<a href="${p.rf}">${bi('Código','Codi')}</a>`:''}${p.r2?`<a href="${GH+p.r2}">${bi('Código triaje','Codi triatge')}</a>`:''}`;
+const GR=[['own','Proyectos propios','Projectes propis','Herramientas que uso o estoy construyendo','Eines que faig servir o estic construint'],
+ ['team','En equipo','En equip','FemCoders Club + Vonage, 2026','FemCoders Club + Vonage, 2026'],
+ ['edu','Formación','Formació','Bootcamp de AI Engineering y curso de Flutter, sobre empresas ficticias','Bootcamp d\'AI Engineering i curs de Flutter, sobre empreses fictícies']];
+let n=0;
+const body=p=>p.pr?`<p class="ps"><b>${bi('El problema.','El problema.')}</b> ${bi(p.pr[0],p.pr[1])}</p><p class="ps"><b>${bi('La solución.','La solució.')}</b> ${bi(p.so[0],p.so[1])}</p>`:`<p>${bi(p.es,p.ca)}</p>`;
+const tags=p=>esc(p.k.split(', ').slice(0,3).join(' · '));
+const row=p=>{n++;const id='p'+n;const num=String(n).padStart(2,'0');
+ const pic=p.img?`<img src="${p.img}" alt="" loading="lazy">`:`<div class="ph">${ic[p.i||IM[p.t]]||''}</div>`;
+ return `<li class="row" data-n="${n}"><button type="button" class="rh" aria-expanded="false" aria-controls="${id}"><span class="num">${num}</span><span class="tt"><span class="t">${esc(p.t)}</span><span class="tg">${tags(p)}</span></span><span class="st">${bi(p.st[0],p.st[1])}</span></button><div class="rb" id="${id}"><div class="rbi"><div class="tx"><p>${bi(p.sh[0],p.sh[1])}</p><div class="lk">${links(p)}</div></div><div class="pic">${pic}</div></div></div></li>`};
+document.getElementById('groups').innerHTML=GR.map(g=>`<div class="grp">${g[0]==='own'?'':`<div class="gh"><h3>${bi(g[1],g[2])}</h3><span>${bi(g[3],g[4])}</span></div>`}<ul class="rows">${P.filter(p=>p.g===g[0]).map(row).join('')}</ul></div>`).join('');
+const rows=[...document.querySelectorAll('.row')];
+const setOpen=(r,on)=>{r.classList.toggle('open',on);r.querySelector('.rh').setAttribute('aria-expanded',on)};
+const only=r=>rows.forEach(x=>setOpen(x,x===r));
+rows.forEach(r=>{r.querySelector('.rh').addEventListener('click',()=>setOpen(r,!r.classList.contains('open')));
+ let tm;r.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(tm);tm=setTimeout(()=>only(r),140)});r.addEventListener('pointerleave',()=>clearTimeout(tm));});
+setOpen(rows[0],true);
+document.getElementById('edu').innerHTML=EDU.map(g=>`<div class="col"><h3>${bi(g[0],g[1])}</h3><ul>${g[2].map(x=>`<li>${bi(x[0],x[1])}${x[2]?`<small>${bi(x[2],x[3])}</small>`:''}</li>`).join('')}</ul></div>`).join('');
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l);});
+let start='es';try{start=localStorage.getItem('lang')||((navigator.language||'').toLowerCase().startsWith('ca')?'ca':'es')}catch(e){}
+setLang(start);
+}
+
+
+{const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id?document.getElementById(id):null;if(!el)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();
+ const nav=document.querySelector('nav'),hero=document.querySelector('.hero');const off=(nav?nav.offsetHeight:0)+(hero&&getComputedStyle(hero).position==='sticky'&&id!=='inicio'?hero.offsetHeight:0)+16;
+ const y0=scrollY,y1=Math.max(0,Math.min(el.getBoundingClientRect().top+scrollY-off,document.documentElement.scrollHeight-innerHeight)),d=Math.min(1400,Math.max(700,Math.abs(y1-y0)*.6)),t0=performance.now();
+ document.documentElement.style.scrollBehavior='auto';
+ const step=t=>{const k=Math.min(1,(t-t0)/d);scrollTo(0,y0+(y1-y0)*ease(k));if(k<1)requestAnimationFrame(step);else document.documentElement.style.scrollBehavior=''};requestAnimationFrame(step);});}
+{const h=document.querySelector('.hero');const f=()=>h&&h.classList.toggle('see',scrollY>30);addEventListener('scroll',f,{passive:true});f();}
+{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const els=document.querySelectorAll('.about .wrap,.grp,.col');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(el.classList.contains('col')?(i%4)*90:0)+'ms';io.observe(el)});}}
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de empleo con IA · demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* VOICE: clara y honesta; una herramienta propia explicada a quien la evalúa.
+   IDEA: el panel real del radar, con datos ficticios, y al lado el expediente de cumplimiento.
+   PICTURE: la bandeja de ofertas funcionando: puntuar, armar CV, aprobar, tracker.
+   COLOUR+TYPE: crema, carbón, óxido #B0432A, damasco #F6E2C9 (los del portfolio); Schibsted Grotesk.
+   LAYOUT: banner fino con la red, demo primero, flujo, cumplimiento en fichas, fuentes. */
+:root{color-scheme:light dark;--paper:light-dark(#fffaf4,#1a1310);--ink:light-dark(#2a211c,#f5ebe1);--rust:light-dark(#b0432a,#ec9a6e);--rust-s:#b0432a;--apri:light-dark(#f6e2c9,#2a1e17);--card:light-dark(#ffffff,#221914);--grey:light-dark(#6e6158,#b8a89b);--rule:light-dark(#eddccb,#3a2c23);--ok:light-dark(#3f7d4e,#8fd19e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:var(--rust);text-underline-offset:3px}
+.band{padding:clamp(40px,6vw,80px) max(3vw,18px)}
+.sub{color:var(--grey);max-width:68ch;margin-top:10px}
+button{font:inherit;cursor:pointer}
+html[lang=es] .en,html[lang=en] .es{display:none!important}
+.top>.lang{position:absolute;top:16px;right:max(3vw,18px);z-index:2;display:flex;background:#fffaf4e6;border-radius:10px;padding:3px}
+.lang button{border:0;background:none;font-weight:700;font-size:14px;padding:7px 12px;border-radius:7px;color:#7a2a18;min-height:34px}
+.lang button[aria-pressed=true]{background:#b0432a;color:#fff}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden;padding:clamp(28px,4vw,56px) max(3vw,18px) 30px;background:linear-gradient(180deg,#f8e9d1,#ead2b0)}
+.top .bg{position:absolute;inset:0;background:url(img/hero.webp) center 55%/cover no-repeat;opacity:.85}
+.top::after{content:"";position:absolute;inset:0;background:light-dark(transparent,#1a1310b0)}
+.top>*:not(.bg):not(.lang){position:relative;z-index:1}
+.back{display:inline-block;font-size:15px;font-weight:600;color:#7a2a18;text-decoration:none;margin-bottom:18px}
+.top h1{font-size:clamp(38px,5.4vw,72px);font-weight:900;letter-spacing:-.04em;line-height:.98;color:#2a211c;text-shadow:0 0 20px #f8e9d1}
+.top p{max-width:62ch;margin-top:16px;color:#2a211c;font-size:18px;text-shadow:0 0 12px #f8e9d1}
+.note{display:inline-block;margin-top:18px;background:#fffaf4e6;color:#7a2a18;border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600}
+</style>
+<header class="top">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  <a class="back" href="index.html"><span class="es">← Volver al portfolio</span><span class="en">← Back to portfolio</span></a> &nbsp; <a class="back" href="#cumplimiento"><span class="es">Ir a cumplimiento legal</span><span class="en">Jump to legal compliance</span></a>
+  <h1><span class="es">Radar de empleo con IA</span><span class="en">AI Job Radar</span></h1>
+  <p><span class="es">Busca ofertas en los portales, las puntúa según mi perfil, prepara un CV adaptado sin inventar nada y, solo cuando yo lo apruebo, envía la candidatura y la pasa a mi tablero de seguimiento.</span><span class="en">It searches job boards, scores each offer against my profile, drafts a tailored CV without inventing anything and, only once I approve it, sends the application and moves it to my tracking board.</span></p>
+  <span class="note"><span class="es">Demo con datos ficticios. El radar real es privado porque trabaja con mis datos.</span><span class="en">Demo with fictitious data. The real radar is private because it works with my personal data.</span></span>
+</header>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:980px){.demo{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 16px}
+.chip{border:1.5px solid var(--rule);background:var(--card);color:var(--ink);border-radius:99px;min-height:42px;padding:0 16px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--rust-s);border-color:var(--rust-s);color:#fff}
+.bar .sp{flex:1}
+.reset{border:0;background:none;color:var(--rust);font-weight:700;text-decoration:underline;min-height:42px}
+.list{display:grid;gap:14px}
+.offer{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px}
+.score{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;background:conic-gradient(var(--rust-s) calc(var(--v)*1%),var(--apri) 0);position:relative}
+.score span{position:absolute;inset:6px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.offer h3{margin-bottom:2px}
+.meta{color:var(--grey);font-size:15px}
+.pros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px;margin-top:10px;font-size:15px}
+.pros b{display:block;font-size:13px;color:var(--grey);font-weight:600}
+@media(max-width:560px){.pros{grid-template-columns:minmax(0,1fr)}.offer{grid-template-columns:minmax(0,1fr)}}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{border:0;border-radius:10px;min-height:42px;padding:0 16px;font-weight:700;font-size:15px;background:var(--rust-s);color:#fff}
+.btn.sec{background:transparent;color:var(--rust);border:1.5px solid var(--rust)}
+.btn[disabled]{opacity:.55;cursor:default}
+.state{font-size:14px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--apri);color:var(--rust)}
+.state.ok{color:var(--ok)}
+.warn{margin-top:10px;font-size:14px;color:var(--rust);font-weight:600}
+.side{position:sticky;top:16px;display:grid;gap:16px}
+.box{background:var(--apri);border-radius:16px;padding:18px 20px}
+.box h3{margin-bottom:10px}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.col{background:var(--card);border-radius:12px;padding:10px;min-height:120px}
+.col h4{margin:0 0 8px;font-size:13px;color:var(--grey);font-weight:700}
+.tk{background:var(--apri);border-radius:8px;padding:6px 8px;font-size:13px;margin-bottom:6px;line-height:1.3}
+.tk small{display:block;color:var(--grey)}
+.log{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:6px;max-height:220px;overflow:auto}
+.log li{padding-left:12px;border-left:2px solid var(--rust-s)}
+.log time{color:var(--grey);font-variant-numeric:tabular-nums;margin-right:6px}
+</style>
+<section class="band" id="demo">
+  <h2><span class="es">Pruébalo</span><span class="en">Try it</span></h2>
+  <p class="sub"><span class="es">Así funciona el panel. Pulsa «Armar CV» en una oferta, revisa y dale el OK: verás cómo pasa al tablero. Nada se envía de verdad.</span><span class="en">This is how the panel works. Click “Build CV” on an offer, review it and approve it: you will see it move to the board. Nothing is actually sent.</span></p>
+  <div class="demo">
+    <div>
+      <div class="bar" id="bar" role="group" aria-label="Filtrar ofertas / Filter offers"></div>
+      <div class="list" id="list"></div>
+    </div>
+    <aside class="side">
+      <div class="box">
+        <h3><span class="es">Tablero de seguimiento</span><span class="en">Tracking board</span></h3>
+        <div class="kan" id="kan"></div>
+      </div>
+      <div class="box">
+        <h3><span class="es">Registro de actividad</span><span class="en">Activity log</span></h3>
+        <ul class="log" id="log"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.flow{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;counter-reset:f}
+.flow li{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;counter-increment:f;position:relative}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rust-s);color:#fff;font-weight:800;font-size:15px;margin-bottom:10px}
+.flow li.me{background:var(--apri)}
+.flow p{color:var(--grey);font-size:15px;margin-top:4px}
+</style>
+<section class="band" style="background:var(--apri)">
+  <h2><span class="es">Cómo funciona</span><span class="en">How it works</span></h2>
+  <p class="sub"><span class="es">Siete pasos. Los dos marcados como «Yo» son puntos de control humano: sin ellos, el sistema no avanza.</span><span class="en">Seven steps. The two marked “Me” are human checkpoints: without them, the system does not move forward.</span></p>
+  <ol class="flow">
+    <li><h3><span class="es">Busca</span><span class="en">Search</span></h3><p><span class="es">Dos veces al día revisa portales de empleo, alertas por email y conectores oficiales.</span><span class="en">Twice a day it checks job boards, email alerts and official connectors.</span></p></li>
+    <li><h3><span class="es">Filtra y puntúa</span><span class="en">Filter and score</span></h3><p><span class="es">Compara cada oferta con mi perfil y explica a favor y en contra.</span><span class="en">Compares each offer with my profile and explains pros and cons.</span></p></li>
+    <li class="me"><h3><span class="es">Yo reviso</span><span class="en">Me: review</span></h3><p><span class="es">Decido qué ofertas me interesan.</span><span class="en">I decide which offers are worth it.</span></p></li>
+    <li><h3><span class="es">Arma el CV</span><span class="en">Build the CV</span></h3><p><span class="es">CV, carta y notas adaptados, solo con datos de mi perfil.</span><span class="en">Tailored CV, cover letter and notes, using only data from my profile.</span></p></li>
+    <li class="me"><h3><span class="es">Yo apruebo</span><span class="en">Me: approve</span></h3><p><span class="es">Pido cambios o doy el OK a ese paquete concreto.</span><span class="en">I request changes or approve that specific package.</span></p></li>
+    <li><h3><span class="es">Postula</span><span class="en">Apply</span></h3><p><span class="es">Envía la candidatura. Si falta un dato, se para y me pregunta.</span><span class="en">Sends the application. If anything is missing, it stops and asks me.</span></p></li>
+    <li><h3><span class="es">Seguimiento</span><span class="en">Follow-up</span></h3><p><span class="es">La pasa al tablero con recordatorio a los 7 días.</span><span class="en">Moves it to the board with a 7-day reminder.</span></p></li>
+  </ol>
+</section>
+
+<style>
+.law{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:24px}
+.lc{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.lc .tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--rust);background:var(--apri);border-radius:99px;padding:3px 10px}
+.lc p{font-size:16px}
+.lc .found b,.lc .did b{color:var(--ink)}
+.lc .found{color:var(--grey)}
+.lc ul{margin:0;padding-left:18px;font-size:16px}
+.lc li{margin:3px 0}
+.disc{margin-top:22px;font-size:15px;color:var(--grey);max-width:80ch}
+.src{margin-top:28px}
+.src ol{padding-left:20px;font-size:15px;color:var(--grey)}
+.src li{margin:6px 0}
+</style>
+<section class="band" id="cumplimiento">
+  <h2><span class="es">Cumplimiento: qué encontramos y qué decidimos</span><span class="en">Compliance: what we found and what we decided</span></h2>
+  <p class="sub"><span class="es">Antes de automatizar la búsqueda revisé la normativa europea que afecta a un radar de ofertas. Para cada riesgo, esta es la decisión de diseño que tomé.</span><span class="en">Before automating the search I reviewed the EU rules that apply to a job radar. For each risk, this is the design decision I made.</span></p>
+  <div class="law">
+    <article class="lc">
+      <span class="tag"><span class="es">RGPD · protección de datos</span><span class="en">GDPR · data protection</span></span>
+      <p class="found"><b><span class="es">Qué encontramos.</span><span class="en">What we found.</span></b> <span class="es">Una oferta pública puede incluir datos personales, como el nombre o el email de quien selecciona. Que algo esté publicado en abierto no equivale a un consentimiento para reutilizarlo, y las autoridades europeas piden aplicar la minimización también al «scraping» [1][2].</span><span class="en">A public job offer can include personal data, such as the recruiter's name or email. Being openly published is not consent to reuse it, and European authorities expect data minimisation to apply to scraping too [1][2].</span></p>
+      <div class="did"><b><span class="es">Qué decidimos.</span><span class="en">What we decided.</span></b>
+        <ul>
+          <li><span class="es">Solo se guardan datos de la oferta: puesto, empresa, ubicación, modalidad, fecha y enlace.</span><span class="en">Only job data is stored: role, company, location, work mode, date and link.</span></li>
+          <li><span class="es">No se guardan nombres, emails ni perfiles de reclutadores ni de otros candidatos.</span><span class="en">No names, emails or profiles of recruiters or other candidates are stored.</span></li>
+          <li><span class="es">Las ofertas cerradas se retiran del panel.</span><span class="en">Closed offers are removed from the panel.</span></li>
+          <li><span class="es">Uso personal: el panel es privado y no se comparte ni se vende nada.</span><span class="en">Personal use: the panel is private and nothing is shared or sold.</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="lc">
+      <span class="tag"><span class="es">Directiva 96/9/CE · bases de datos</span><span class="en">Directive 96/9/EC · databases</span></span>
+      <p class="found"><b><span class="es">Qué encontramos.</span><span class="en">What we found.</span></b> <span class="es">Los portales de empleo pueden proteger su base de datos de ofertas. En el caso CV-Online Latvia (C-762/19), el Tribunal de Justicia de la UE analizó un buscador especializado en ofertas y concluyó que copiarlas solo es ilícito si perjudica la inversión del portal [3].</span><span class="en">Job boards can protect their database of offers. In CV-Online Latvia (C-762/19), the EU Court of Justice examined a specialised job search engine and held that copying them is only unlawful if it harms the board's investment [3].</span></p>
+      <div class="did"><b><span class="es">Qué decidimos.</span><span class="en">What we decided.</span></b>
+        <ul>
+          <li><span class="es">El radar no reproduce el portal: muestra una ficha mínima de cada oferta.</span><span class="en">The radar does not reproduce the board: it shows a minimal card per offer.</span></li>
+          <li><span class="es">Siempre enlaza a la oferta original, así la visita vuelve al portal.</span><span class="en">It always links to the original offer, so traffic goes back to the board.</span></li>
+          <li><span class="es">Pocas consultas al día, nunca descargas masivas.</span><span class="en">Few queries per day, never bulk downloads.</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="lc">
+      <span class="tag"><span class="es">Condiciones de uso de las plataformas</span><span class="en">Platform terms of use</span></span>
+      <p class="found"><b><span class="es">Qué encontramos.</span><span class="en">What we found.</span></b> <span class="es">Varias plataformas de empleo prohíben en sus condiciones el acceso automatizado o la extracción de datos, aunque el contenido sea visible para cualquier usuario.</span><span class="en">Several job platforms forbid automated access or data extraction in their terms, even when the content is visible to any user.</span></p>
+      <div class="did"><b><span class="es">Qué decidimos.</span><span class="en">What we decided.</span></b>
+        <ul>
+          <li><span class="es">Prioridad a fuentes autorizadas: alertas por email y conectores oficiales.</span><span class="en">Authorised sources first: email alerts and official connectors.</span></li>
+          <li><span class="es">Donde se lee una web, se hace a ritmo humano y se detiene ante un bloqueo o un CAPTCHA, sin intentar saltarlo.</span><span class="en">Where a website is read, it happens at human pace and stops at any block or CAPTCHA, never trying to bypass it.</span></li>
+          <li><span class="es">No crea cuentas, no inicia sesión por mí y no escribe a nadie sin mi aprobación.</span><span class="en">It never creates accounts, never logs in for me and never writes to anyone without my approval.</span></li>
+          <li><span class="es">Para una versión pública o para terceros, usaría solo fuentes autorizadas.</span><span class="en">For a public or third-party version, I would use authorised sources only.</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="lc">
+      <span class="tag"><span class="es">Reglamento de IA (UE) 2024/1689</span><span class="en">AI Act (EU) 2024/1689</span></span>
+      <p class="found"><b><span class="es">Qué encontramos.</span><span class="en">What we found.</span></b> <span class="es">Los sistemas de IA que se usan para seleccionar o filtrar personas son de alto riesgo (anexo III, punto 4.a). La propia Comisión pone como ejemplo que una herramienta que filtra anuncios de empleo, y no personas, queda fuera de ese punto [4][5].</span><span class="en">AI systems used to select or filter people are high-risk (Annex III, point 4(a)). The Commission itself gives the example that a tool filtering job ads, not people, falls outside that point [4][5].</span></p>
+      <div class="did"><b><span class="es">Qué decidimos.</span><span class="en">What we decided.</span></b>
+        <ul>
+          <li><span class="es">El radar evalúa ofertas para mí; no evalúa ni ordena candidatos.</span><span class="en">The radar evaluates offers for me; it does not evaluate or rank candidates.</span></li>
+          <li><span class="es">Supervisión humana en cada paso decisivo: nada se envía sin mi OK.</span><span class="en">Human oversight at every key step: nothing is sent without my OK.</span></li>
+          <li><span class="es">Cada puntuación explica sus motivos (a favor y en contra).</span><span class="en">Every score explains its reasons (pros and cons).</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="lc">
+      <span class="tag"><span class="es">Veracidad de la candidatura</span><span class="en">Truthful applications</span></span>
+      <p class="found"><b><span class="es">Qué encontramos.</span><span class="en">What we found.</span></b> <span class="es">Un CV generado con IA puede inventar logros, cifras o herramientas, y eso perjudica tanto a la empresa como a la candidata.</span><span class="en">An AI-generated CV can invent achievements, figures or tools, which harms both the employer and the candidate.</span></p>
+      <div class="did"><b><span class="es">Qué decidimos.</span><span class="en">What we decided.</span></b>
+        <ul>
+          <li><span class="es">El CV solo usa datos de un perfil maestro que redacté yo.</span><span class="en">The CV only uses data from a master profile I wrote myself.</span></li>
+          <li><span class="es">Lo que pide la oferta y no tengo se marca como «hueco», con una forma honesta de explicarlo.</span><span class="en">Requirements I don't meet are flagged as gaps, with an honest way to explain them.</span></li>
+          <li><span class="es">Si el formulario pide algo que el sistema no sabe con certeza, no responde: me lo pregunta.</span><span class="en">If a form asks for something the system doesn't know for sure, it doesn't answer: it asks me.</span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+  <p class="disc"><span class="es">Este análisis forma parte de mi formación en protección de datos. No es asesoramiento jurídico: es la revisión que hice antes de construir la herramienta y las decisiones que tomé a partir de ella.</span><span class="en">This analysis is part of my data protection training. It is not legal advice: it is the review I did before building the tool and the decisions I made from it.</span></p>
+  <div class="src">
+    <h3><span class="es">Fuentes</span><span class="en">Sources</span></h3>
+    <ol>
+      <li><a href="https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_2020603_webscraping_v1_en_0.pdf"><span class="es">Comité Europeo de Protección de Datos, directrices sobre web scraping (versión para consulta, 2026)</span><span class="en">European Data Protection Board, guidelines on web scraping (consultation version, 2026)</span></a></li>
+      <li><a href="https://engage.hoganlovells.com/knowledgeservices/news/dutch-dpa-issues-guidelines-on-data-scraping_1"><span class="es">Autoridad neerlandesa de protección de datos, guía sobre scraping (mayo 2024), resumen</span><span class="en">Dutch Data Protection Authority, scraping guidance (May 2024), summary</span></a></li>
+      <li><a href="https://www.iclr.co.uk/document/2021002793/casec76219/html"><span class="es">Tribunal de Justicia de la UE, asunto C-762/19, CV-Online Latvia contra Melons (3 de junio de 2021)</span><span class="en">EU Court of Justice, case C-762/19, CV-Online Latvia v Melons (3 June 2021)</span></a></li>
+      <li><a href="https://ai-act-service-desk.ec.europa.eu/en/employment-0"><span class="es">Comisión Europea, AI Act Service Desk: casos de uso en empleo</span><span class="en">European Commission, AI Act Service Desk: employment use cases</span></a></li>
+      <li><a href="https://ai-act-service-desk.ec.europa.eu/de/node/464"><span class="es">Comisión Europea, AI Act Service Desk: ejemplo de herramienta que filtra anuncios de empleo</span><span class="en">European Commission, AI Act Service Desk: example of a tool filtering job ads</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.foot{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px max(3vw,18px);background:linear-gradient(180deg,#f8e9d1,#ead2b0)}
+.foot .bg{position:absolute;inset:0;background:url(img/hero.webp) center 55%/cover no-repeat;opacity:.85}
+.foot>*:not(.bg){position:relative;z-index:1}
+.foot small{font-size:14px;font-weight:600;color:#2a211c}
+.foot a{font-weight:700;color:#7a2a18}
+</style>
+<footer class="foot">
+  <div class="bg" aria-hidden="true"></div>
+  <small>© 2026 Carolina Kaechele</small>
+  <a href="index.html"><span class="es">Portfolio</span><span class="en">Portfolio</span></a> · <a href="https://github.com/carolina-kaechele">github.com/carolina-kaechele</a>
+</footer>
+
+<script>
+{
+let LG='es';try{const q=localStorage.getItem('radar-lang');if(q==='en'||q==='es')LG=q}catch(e){}
+const T=(a,b)=>LG==='en'?b:a;
+const O=[
+ {id:1,l:'rrhh',t:['Técnico/a de administración de personal','HR Administration Specialist'],e:'Grupo Ribera Servicios',u:["Móra d'Ebre · presencial","Móra d'Ebre · on-site"],d:['hace 3 h','3 h ago'],v:86,f:['Nóminas y Seguridad Social; experiencia en absentismo; a 15 km','Payroll and Social Security; absence management experience; 15 km away'],c:['Piden conocer un software de nómina concreto','They ask for a specific payroll software'],src:['Alerta por email','Email alert']},
+ {id:2,l:'tech',t:['Onboarding Specialist (software de RRHH)','Onboarding Specialist (HR software)'],e:'Talentia Cloud',u:['Remoto · España','Remote · Spain'],d:['hace 6 h','6 h ago'],v:81,f:['Implantación de software de RRHH; formación de usuarios; perfil funcional','HR software rollout; user training; functional profile'],c:['Valoran inglés B2 (en preparación)','English B2 preferred (in progress)'],src:['Conector oficial','Official connector']},
+ {id:3,l:'rrhh',t:['Gestor/a de absentismo','Absence Management Officer'],e:'Mutua del Ebre',u:['Tortosa · híbrido','Tortosa · hybrid'],d:['ayer','yesterday'],v:78,f:['Gestión de bajas e incapacidad temporal; trato con plantilla','Sick leave and temporary disability management; employee contact'],c:['Catalán C1 obligatorio (tengo B1, B2 en abril)','Catalan C1 required (I have B1, B2 in April)'],src:['Portal de empleo','Job board']},
+ {id:4,l:'pm',t:['Analista funcional junior','Junior Functional Analyst'],e:'Nexo Digital',u:['Lleida · híbrido','Lleida · hybrid'],d:['ayer','yesterday'],v:72,f:['Analista funcional de un software de nóminas; Scrum','Functional analyst for payroll software; Scrum'],c:['Piden 2 años en consultoría tecnológica','2 years in tech consulting required'],src:['Portal de empleo','Job board']},
+ {id:5,l:'tech',t:['Soporte funcional N1 · ERP','L1 Functional Support · ERP'],e:'Sistemas Delta',u:['Remoto','Remote'],d:['hace 2 días','2 days ago'],v:64,f:['Microsoft Dynamics y Holded; enlace entre sistemas','Microsoft Dynamics and Holded; bridging systems'],c:['Turnos de tarde','Afternoon shifts'],src:['Alerta por email','Email alert'],aviso:['Empresa sin web verificable: revisar antes de postular','Company without a verifiable website: check before applying']}
+];
+const L=[['all',['Todas','All']],['rrhh',['RRHH','HR']],['tech',['HR Tech / IT','HR Tech / IT']],['pm',['Proyectos','Projects']]];
+const S={},log=[];let cur='all';
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const add=(a,b)=>{log.unshift({h:now(),t:[a,b]});drawSide()};
+const label={nuevo:['Nueva','New'],armando:['Armando CV…','Building CV…'],revision:['CV listo · revisar','CV ready · review'],aprobado:['Aprobado · enviando…','Approved · sending…'],enviada:['Enviada','Sent'],requiere:['Necesita tu revisión','Needs your review']};
+const P=x=>T(x[0],x[1]);
+function draw(){
+  document.getElementById('bar').innerHTML=L.map(([k,n])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===cur}">${P(n)}</button>`).join('')+`<span class="sp"></span><button type="button" class="reset" id="reset">${T('Reiniciar demo','Reset demo')}</button>`;
+  document.getElementById('list').innerHTML=O.filter(o=>cur==='all'||o.l===cur).sort((a,b)=>b.v-a.v).map(o=>{const s=S[o.id]||'nuevo';
+    const b=s==='nuevo'?`<button class="btn" data-a="armar" data-id="${o.id}">${T('Armar CV','Build CV')}</button>`:s==='revision'?`<button class="btn" data-a="ok" data-id="${o.id}">${T('Dar OK y postular','Approve and apply')}</button><button class="btn sec" data-a="cambios" data-id="${o.id}">${T('Pedir cambios','Request changes')}</button>`:s==='requiere'?`<button class="btn sec" data-a="limpiar" data-id="${o.id}">${T('Ya la revisé','I checked it')}</button>`:`<button class="btn" disabled>${s==='enviada'?T('Enviada ✓','Sent ✓'):T('Trabajando…','Working…')}</button>`;
+    return `<article class="offer"><div class="score" style="--v:${o.v}"><span>${o.v}</span></div><div><h3>${esc(P(o.t))}</h3><div class="meta">${esc(o.e)} · ${esc(P(o.u))} · ${esc(P(o.d))} · ${esc(P(o.src))}</div><div class="pros"><div><b>${T('A favor','Pros')}</b>${esc(P(o.f))}</div><div><b>${T('En contra','Cons')}</b>${esc(P(o.c))}</div></div>${o.aviso?`<div class="warn">⚠ ${esc(P(o.aviso))}</div>`:''}<div class="act">${b}<span class="state${s==='enviada'?' ok':''}">${P(label[s])}</span></div></div></article>`}).join('');
+}
+function drawSide(){
+  const cols=[[['Por revisar','To review'],['revision','requiere']],[['En marcha','In progress'],['armando','aprobado']],[['Aplicado','Applied'],['enviada']]];
+  document.getElementById('kan').innerHTML=cols.map(([n,st])=>`<div class="col"><h4>${P(n)}</h4>${O.filter(o=>st.includes(S[o.id])).map(o=>`<div class="tk">${esc(P(o.t))}<small>${esc(o.e)}</small></div>`).join('')}</div>`).join('');
+  document.getElementById('log').innerHTML=log.length?log.map(x=>`<li><time>${x.h}</time>${esc(P(x.t))}</li>`).join(''):`<li>${T('Sin actividad todavía. Pulsa «Armar CV» en una oferta.','No activity yet. Click “Build CV” on an offer.')}</li>`;
+}
+function go(id,a){const o=O.find(x=>x.id==id),te=o.t[0],tn=o.t[1];
+  if(a==='armar'){S[id]='armando';add(`Armando CV y carta para «${te}» con datos del perfil maestro`,`Building CV and cover letter for “${tn}” from the master profile`);draw();
+    setTimeout(()=>{S[id]='revision';add(`CV listo para revisar: ${te}. Huecos marcados: ${o.c[0].toLowerCase()}`,`CV ready to review: ${tn}. Gaps flagged: ${o.c[1].toLowerCase()}`);draw()},1400)}
+  if(a==='cambios'){S[id]='armando';add(`Rehaciendo el CV de «${te}» con tus cambios`,`Redoing the CV for “${tn}” with your changes`);draw();setTimeout(()=>{S[id]='revision';add(`CV actualizado: ${te}`,`CV updated: ${tn}`);draw()},1200)}
+  if(a==='ok'){if(o.aviso){S[id]='requiere';add(`No postulo a «${te}»: empresa sin verificar. Revísala tú`,`Not applying to “${tn}”: unverified company. Please check it yourself`);draw();return}
+    S[id]='aprobado';add(`Tu OK recibido: postulando a «${te}» (simulado)`,`Your OK received: applying to “${tn}” (simulated)`);draw();
+    setTimeout(()=>{S[id]='enviada';add('Candidatura enviada (simulada) y pasada al tablero, con recordatorio en 7 días','Application sent (simulated) and moved to the board, with a 7-day reminder');draw()},1400)}
+  if(a==='limpiar'){S[id]='nuevo';add(`Aviso revisado en «${te}»`,`Warning checked for “${tn}”`);draw()}
+  drawSide();
+}
+function setLang(l){LG=l;document.documentElement.lang=l;try{localStorage.setItem('radar-lang',l)}catch(e){}
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  document.title=T('Radar de empleo con IA · Demo · Carolina Kaechele','AI Job Radar · Demo · Carolina Kaechele');draw();drawSide()}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)setLang(b.dataset.l)});
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)go(b.dataset.id,b.dataset.a)});
+document.getElementById('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='reset'){for(const k in S)delete S[k];log.length=0;draw();drawSide();return}cur=b.dataset.k;draw()});
+setLang(LG);
+}
+</script>
+</body>
+</html>
