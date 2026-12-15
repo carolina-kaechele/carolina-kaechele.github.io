@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Agente de búsqueda laboral · Demo · Carolina Kaechele</title>
+  <meta name="description" content="Demo con datos ficticios del panel «Mi Agente de búsqueda laboral»: el radar busca, puntúa y ordena ofertas de RRHH, HR Tech, desarrollo junior y protección de datos.">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair:wght@500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="bg-gradient-to-b from-midnight-abyss via-midnight-depth to-midnight-abyss text-on-surface font-body min-h-screen antialiased selection:bg-gold selection:text-on-gold">
+
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div style="position:absolute;inset:0;background:url(img/ondas.webp) center 60%/cover no-repeat;opacity:.9"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,22,.55) 0%,rgba(5,11,22,0) 60%)"></div>
+  </div>
+
+  <!-- Aviso de demo -->
+  <div style="position:relative;z-index:50;background:#efbb51;color:#1a1300">
+    <div style="max-width:80rem;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;font:600 14px/1.4 'Instrument Sans',system-ui,sans-serif">
+      <a href="../index.html" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+        <span class="material-symbols-outlined" style="font-size:18px" aria-hidden="true">arrow_back</span>Volver al portfolio</a>
+      <span>Demo con datos ficticios. El panel real es privado porque trabaja con mis datos.</span>
+      <a href="../radar.html#cumplimiento" style="color:inherit;text-underline-offset:3px">Cumplimiento legal (RGPD y Reglamento de IA)</a>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-steel-blue/30 bg-midnight-abyss/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="#inicio" class="flex items-center gap-gutter-sm group">
+        <img src="img/logo.svg" alt="" width="44" height="44" class="w-11 h-11 rounded-[12px] ring-1 ring-steel-blue/50 group-hover:ring-gold transition duration-state-change">
+        <span class="flex flex-col">
+          <span class="font-title text-title-lg font-bold text-on-surface leading-tight group-hover:text-gold-pale transition-colors duration-state-change">Mi Agente</span>
+          <span class="font-label text-label-sm uppercase tracking-widest text-steel-blue-light leading-none">De búsqueda laboral</span>
+        </span>
+      </a>
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#inicio" class="font-label text-label-lg text-on-surface hover:text-gold transition-colors">Inicio</a>
+        <a href="#ofertas" class="font-label text-label-lg text-on-surface-muted hover:text-gold transition-colors">Ofertas</a>
+        <a href="#perfil" data-abrir-perfil class="font-label text-label-lg text-on-surface-muted hover:text-gold transition-colors">Mi perfil</a>
+        <a href="#guardadas" class="font-label text-label-lg text-on-surface-muted hover:text-gold transition-colors">Guardadas</a>
+        <a href="#postulaciones" class="font-label text-label-lg text-on-surface-muted hover:text-gold transition-colors">Postulaciones</a>
+        <a href="#cv" class="font-label text-label-lg text-on-surface-muted hover:text-gold transition-colors">CV y carta</a>
+      </nav>
+      <a href="#ofertas" class="inline-flex items-center gap-gutter-sm bg-gold text-on-gold font-label text-label-lg px-gutter-md md:px-gutter-lg py-2.5 rounded-md hover:bg-gold-soft transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+        <span class="hidden sm:inline">Ver ofertas</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <section id="inicio" class="max-w-7xl mx-auto px-4 md:px-page-margin pt-16 md:pt-20 pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm w-fit px-3.5 py-1.5 rounded-full bg-surface border border-steel-blue/50">
+            <span class="inline-block w-2 h-2 rounded-full bg-gold" aria-hidden="true"></span>
+            <span id="actualizado" class="font-label text-label-sm text-gold-pale">People &amp; Technology · Carolina</span>
+          </div>
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-gold" style="text-wrap:balance">Tu próximo trabajo, encontrado por tu agente</h1>
+          <p class="font-body text-body-lg text-on-surface max-w-2xl">HR · Software Development · Data Protection</p>
+          <dl class="grid grid-cols-3 gap-gutter-md max-w-lg" id="cifras">
+            <div class="bg-surface/80 border border-steel-blue/45 rounded-md p-3">
+              <dt class="font-label text-label-sm text-on-surface-muted">Nuevas hoy</dt>
+              <dd class="font-mono text-metric-lg text-gold tabular-nums" data-cifra="nuevas">0</dd>
+            </div>
+            <div class="bg-surface/80 border border-steel-blue/45 rounded-md p-3">
+              <dt class="font-label text-label-sm text-on-surface-muted">En el panel</dt>
+              <dd class="font-mono text-metric-lg text-on-surface tabular-nums" data-cifra="en_panel">0</dd>
+            </div>
+            <div class="bg-surface/80 border border-steel-blue/45 rounded-md p-3">
+              <dt class="font-label text-label-sm text-on-surface-muted">Guardadas</dt>
+              <dd class="font-mono text-metric-lg text-on-surface tabular-nums" data-cifra="guardadas">0</dd>
+            </div>
+          </dl>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#ofertas" class="inline-flex items-center gap-gutter-sm bg-gold text-on-gold font-label text-label-lg px-gutter-lg py-2.5 rounded-md hover:bg-gold-soft transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+              <span>Buscar ofertas</span>
+            </a>
+            <button type="button" data-abrir-perfil class="inline-flex items-center gap-gutter-sm bg-surface/70 text-on-surface border border-steel-blue font-label text-label-lg px-gutter-lg py-2.5 rounded-md hover:border-gold hover:text-gold-pale transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span>Ver mi perfil de búsqueda</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col items-center gap-gutter-sm">
+          <div class="relative w-full max-w-[440px] h-[390px] flex items-center justify-center">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 440 390" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="briefcaseHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#efbb51" stop-opacity="0.30"></stop>
+                  <stop offset="60%" stop-color="#efbb51" stop-opacity="0.08"></stop>
+                  <stop offset="100%" stop-color="#050b16" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+              <circle cx="220" cy="195" r="150" fill="url(#briefcaseHalo)"></circle>
+              <circle cx="220" cy="195" r="92" stroke="#536584" stroke-opacity="0.5" stroke-width="1"></circle>
+              <circle cx="220" cy="195" r="134" stroke="#536584" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 6"></circle>
+              <circle cx="220" cy="195" r="174" stroke="#efbb51" stroke-opacity="0.26" stroke-width="1"></circle>
+              <circle cx="142" cy="134" r="3" fill="#efbb51"></circle>
+              <circle cx="328" cy="124" r="2.5" fill="#FFDEA5"></circle>
+              <circle cx="312" cy="288" r="3" fill="#efbb51"></circle>
+              <circle cx="104" cy="256" r="2.2" fill="#FFDEA5" fill-opacity="0.85"></circle>
+              <circle cx="220" cy="21" r="2" fill="#efbb51" fill-opacity="0.8"></circle>
+              <path d="M350 215 L358 215 M354 211 L354 219" stroke="#efbb51" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M80 164 L88 164 M84 160 L84 168" stroke="#FFDEA5" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M266 54 L274 54 M270 50 L270 58" stroke="#efbb51" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+            <div class="relative z-10 w-32 h-32 rounded-xl bg-surface/90 border border-gold/55 ring-1 ring-gold/20 shadow-[0_0_44px_rgba(239,187,81,0.24)] flex items-center justify-center">
+              <span class="material-symbols-outlined text-gold text-[56px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">business_center</span>
+            </div>
+            <div class="absolute top-6 left-2 z-20 -rotate-3 bg-surface/95 border border-steel-blue/60 rounded-lg px-3.5 py-2.5 flex items-center gap-gutter-sm shadow-lg">
+              <span class="w-7 h-7 rounded-md bg-midnight-depth border border-gold/40 flex items-center justify-center text-gold"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">track_changes</span></span>
+              <span class="font-label text-label-sm text-on-surface">Un objetivo claro</span>
+            </div>
+            <div class="absolute top-20 right-0 z-20 rotate-3 bg-surface/95 border border-steel-blue/60 rounded-lg px-3.5 py-2.5 flex items-center gap-gutter-sm shadow-lg">
+              <span class="w-7 h-7 rounded-md bg-midnight-depth border border-gold/40 flex items-center justify-center text-gold"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">bookmark</span></span>
+              <span class="font-label text-label-sm text-on-surface">Tus oportunidades</span>
+            </div>
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 -rotate-2 bg-surface/95 border border-steel-blue/60 rounded-lg px-3.5 py-2.5 flex items-center gap-gutter-sm shadow-lg">
+              <span class="w-7 h-7 rounded-md bg-midnight-depth border border-gold/40 flex items-center justify-center text-gold"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">done_all</span></span>
+              <span class="font-label text-label-sm text-on-surface">Tu próximo paso</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted italic">A tu medida, a tu ritmo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Especialidades y modalidades" class="relative py-14 overflow-hidden">
+      <div class="rotate-1 -translate-y-3 bg-steel-blue-dim border-y border-steel-blue/60 py-3 -mx-8">
+        <div class="animate-marquee-reverse items-center gap-gutter-xl" id="cinta-atras"></div>
+      </div>
+      <div class="-rotate-1 translate-y-2 bg-gold border-y border-gold-pale py-3.5 -mx-8 shadow-xl relative z-10">
+        <div class="animate-marquee items-center gap-gutter-xl" id="cinta-delante"></div>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const T = ["RECLUTAMIENTO IT", "RRHH", "PROTECCIÓN DE DATOS", "DESARROLLO DE SOFTWARE", "REMOTO", "HÍBRIDO"];
+        const tira = (txt, sep, oculto) => `<div class="flex items-center gap-gutter-lg px-gutter-lg shrink-0"${oculto ? ' aria-hidden="true"' : ""}>` + T.map((t) => `<span class="${txt}">${t}</span><span class="${txt}" aria-hidden="true">${sep}</span>`).join("") + "</div>";
+        const a = "font-label text-label-sm uppercase tracking-widest text-on-surface-muted", d = "font-label text-label-lg uppercase tracking-wider text-on-gold";
+        document.getElementById("cinta-atras").innerHTML = tira(a, "◆") + tira(a, "◆", true);
+        document.getElementById("cinta-delante").innerHTML = tira(d, "★") + tira(d, "★", true);
+      })();
+    </script>
+
+    <section id="acciones" class="max-w-7xl mx-auto px-4 md:px-page-margin py-20">
+      <div class="flex flex-col items-center text-center gap-gutter-xs">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-bronze-light">¿Qué querés hacer hoy?</h2>
+        <p class="font-body text-body-md text-on-surface-muted max-w-xl">Tres caminos, cada uno con su primer paso.</p>
+      </div>
+      <div class="hidden md:block w-full h-24 relative" aria-hidden="true">
+        <svg class="w-full h-full" viewBox="0 0 1200 96" fill="none" preserveAspectRatio="none">
+          <circle cx="600" cy="14" r="7" fill="#182739" stroke="#efbb51" stroke-width="1.5"></circle>
+          <circle cx="600" cy="14" r="3" fill="#efbb51"></circle>
+          <path d="M600 21 C 600 62, 195 34, 195 90" stroke="#efbb51" stroke-opacity="0.65" stroke-width="1.25"></path>
+          <path d="M600 21 L 600 90" stroke="#efbb51" stroke-opacity="0.65" stroke-width="1.25"></path>
+          <path d="M600 21 C 600 62, 1005 34, 1005 90" stroke="#efbb51" stroke-opacity="0.65" stroke-width="1.25"></path>
+          <circle cx="195" cy="90" r="3.5" fill="#efbb51"></circle>
+          <circle cx="600" cy="90" r="3.5" fill="#efbb51"></circle>
+          <circle cx="1005" cy="90" r="3.5" fill="#efbb51"></circle>
+        </svg>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch mt-gutter-md md:mt-0">
+        <a href="#ofertas" class="bg-surface/90 border border-steel-blue/45 rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-gold hover:bg-surface-elevated transition-colors h-full">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <span class="font-display text-[44px] font-semibold outlined-num select-none">01</span>
+            <span class="font-label text-label-sm uppercase tracking-wider px-3 py-1 rounded-full bg-midnight-depth border border-gold/50 text-gold-pale">Buscar ofertas</span>
+          </header>
+          <div class="bg-midnight-abyss/75 border border-steel-blue/35 rounded-md p-3 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between bg-surface border border-steel-blue/45 rounded-sm px-2.5 py-1.5">
+              <span class="font-body text-body-sm text-on-surface-muted">RRHH · HR Tech · Dev</span>
+              <span class="material-symbols-outlined text-gold text-[16px]" aria-hidden="true">search</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-surface border border-steel-blue/35 rounded-sm p-2 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-gold tabular-nums" id="mini-activas">0 activas</span>
+                <span class="font-body text-body-sm text-on-surface-muted" id="mini-remoto">0 en remoto</span>
+              </div>
+              <div class="bg-surface-elevated border border-gold/40 rounded-sm p-2 flex flex-col gap-1 -rotate-1">
+                <span class="font-label text-label-sm text-gold-pale truncate" id="mini-mejor">Sin ofertas aún</span>
+                <span class="font-body text-body-sm text-on-surface-muted truncate" id="mini-mejor-lugar">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-on-surface">Buscar ofertas</h3>
+            <p class="font-body text-body-md text-on-surface-muted">Explorá vacantes filtradas por puesto, zona y modalidad.</p>
+          </div>
+        </a>
+
+        <div role="button" tabindex="0" data-abrir-perfil class="bg-surface/90 border border-steel-blue/45 rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-gold hover:bg-surface-elevated transition-colors cursor-pointer h-full">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <span class="font-display text-[44px] font-semibold outlined-num select-none">02</span>
+            <span class="font-label text-label-sm uppercase tracking-wider px-3 py-1 rounded-full bg-midnight-depth border border-steel-blue/60 text-on-surface">Mi perfil</span>
+          </header>
+          <div class="bg-midnight-abyss/75 border border-steel-blue/35 rounded-md p-3 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-gold text-on-gold font-label text-label-sm flex items-center justify-center">C</span>
+                <span class="font-label text-label-sm text-on-surface">Carolina · Perfil</span>
+              </div>
+              <span class="font-mono text-mono-sm text-gold tabular-nums" id="mini-perfiles">14 perfiles</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-surface border border-steel-blue/45 font-label text-label-sm text-on-surface-muted" id="mini-origen">Flix</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface border border-gold/40 font-label text-label-sm text-gold-pale">Remoto + cerca</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface border border-steel-blue/45 font-label text-label-sm text-on-surface-muted">RRHH</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-on-surface">Mi perfil</h3>
+            <p class="font-body text-body-md text-on-surface-muted" id="perfil-resumen">Lo que busca tu agente y dónde.</p>
+          </div>
+        </div>
+
+        <a href="#postulaciones" class="bg-surface/90 border border-steel-blue/45 rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-gold hover:bg-surface-elevated transition-colors h-full">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <span class="font-display text-[44px] font-semibold outlined-num select-none">03</span>
+            <span class="font-label text-label-sm uppercase tracking-wider px-3 py-1 rounded-full bg-midnight-depth border border-steel-blue/60 text-on-surface">Postulaciones</span>
+          </header>
+          <div class="bg-midnight-abyss/75 border border-steel-blue/35 rounded-md p-3 grid grid-cols-3 gap-2">
+            <div class="bg-surface border border-steel-blue/35 rounded-sm p-2 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted">Enviadas</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-cifra="enviadas">—</span>
+            </div>
+            <div class="bg-surface-elevated border border-gold/50 rounded-sm p-2 flex flex-col gap-1 rotate-1">
+              <span class="font-label text-label-sm text-gold-pale">En proceso</span>
+              <span class="font-mono text-mono-sm text-gold tabular-nums" data-cifra="proceso">—</span>
+            </div>
+            <div class="bg-surface border border-steel-blue/35 rounded-sm p-2 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted">Guardadas</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-cifra="guardadas">0</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-on-surface">Mis postulaciones</h3>
+            <p class="font-body text-body-md text-on-surface-muted" id="tracker-resumen">El tracker de candidaturas y las ofertas guardadas con ★.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="cv" class="max-w-7xl mx-auto px-4 md:px-page-margin pt-4 scroll-mt-24">
+      <div class="relative overflow-hidden rounded-xl border border-gold/60 bg-gradient-to-r from-surface via-surface-elevated to-surface p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+        <div class="lg:col-span-5 flex gap-gutter-md items-start">
+          <span class="w-12 h-12 shrink-0 rounded-md bg-gold text-on-gold flex items-center justify-center">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">description</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-gold">Crear CV y carta de presentación</h2>
+            <p class="font-body text-body-md text-on-surface-muted">Pulsá <strong class="text-on-surface">«CV y carta»</strong> en cualquier oferta, o pegá aquí el enlace de una que no esté en el panel. El radar prepara el CV adaptado, la carta y unas notas, sin inventar nada.</p>
+            <p class="font-body text-body-sm text-steel-blue-light" id="cv-estado-general">Sin pedidos pendientes.</p>
+          </div>
+        </div>
+        <form id="form-cv" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <label class="sm:col-span-2 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted">Enlace de la oferta</span>
+            <input id="cv-url" type="url" required placeholder="https://…" class="bg-midnight-depth border border-steel-blue/60 text-on-surface rounded-md px-3 py-2.5 font-body text-body-md placeholder:text-steel-blue-light focus:border-gold focus:ring-1 focus:ring-gold">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted">Empresa</span>
+            <input id="cv-empresa" type="text" required maxlength="120" class="bg-midnight-depth border border-steel-blue/60 text-on-surface rounded-md px-3 py-2.5 font-body text-body-md focus:border-gold focus:ring-1 focus:ring-gold">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted">Puesto</span>
+            <input id="cv-puesto" type="text" required maxlength="160" class="bg-midnight-depth border border-steel-blue/60 text-on-surface rounded-md px-3 py-2.5 font-body text-body-md focus:border-gold focus:ring-1 focus:ring-gold">
+          </label>
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-gutter-sm">
+            <p id="cv-msg" class="font-body text-body-sm text-on-surface-muted" aria-live="polite"></p>
+            <button type="submit" class="inline-flex items-center gap-gutter-sm bg-gold text-on-gold font-label text-label-lg px-gutter-lg py-2.5 rounded-md hover:bg-gold-soft transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_document</span>
+              <span>Pedir CV y carta</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="ofertas" class="max-w-7xl mx-auto px-4 md:px-page-margin py-16 scroll-mt-24">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-bronze-light">Ofertas para vos</h2>
+          <p class="font-mono text-mono-sm text-steel-blue-light mb-1" id="origen-datos">Cargando datos…</p>
+          <p class="font-body text-body-md text-on-surface-muted" id="ofertas-sub">Ordenadas por encaje. Las nuevas primero.</p>
+        </div>
+      </div>
+      <div class="bg-surface/80 border border-steel-blue/45 rounded-lg p-gutter-md flex flex-col gap-gutter-md mb-gutter-lg">
+        <div class="flex flex-wrap gap-gutter-md items-center">
+          <label class="relative flex-1 min-w-[220px]">
+            <span class="sr-only">Buscar</span>
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-steel-blue-light text-[18px]" aria-hidden="true">search</span>
+            <input id="buscar" type="search" placeholder="Puesto, empresa o lugar…" class="w-full bg-midnight-depth border border-steel-blue/60 text-on-surface rounded-md pl-10 pr-3 py-2.5 font-body text-body-md placeholder:text-steel-blue-light focus:border-gold focus:ring-1 focus:ring-gold">
+          </label>
+          <select id="linea" aria-label="Línea" class="bg-midnight-depth border border-steel-blue/60 text-on-surface rounded-md px-3 py-2.5 font-body text-body-md focus:border-gold focus:ring-gold">
+            <option value="">Todas las líneas</option>
+          </select>
+          <select id="perfil" aria-label="Perfil" class="bg-midnight-depth border border-steel-blue/60 text-on-surface rounded-md px-3 py-2.5 font-body text-body-md focus:border-gold focus:ring-gold">
+            <option value="">Todos los perfiles</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm items-center" id="zonas" role="group" aria-label="Zona"></div>
+        <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-sm items-center font-label text-label-lg text-on-surface-muted">
+          <label class="inline-flex items-center gap-2"><input type="checkbox" id="soloNuevas" class="rounded bg-midnight-depth border-steel-blue text-gold focus:ring-gold"> Solo nuevas</label>
+          <label class="inline-flex items-center gap-2"><input type="checkbox" id="verOcultas" class="rounded bg-midnight-depth border-steel-blue text-gold focus:ring-gold"> Ver ocultas</label>
+          <label class="inline-flex items-center gap-2">Encaje mínimo <output id="minTxt" class="font-mono text-gold tabular-nums">30</output>%
+            <input type="range" id="min" min="30" max="90" step="5" value="30" class="w-32">
+          </label>
+        </div>
+      </div>
+      <p id="vacio" class="hidden text-center font-body text-body-md text-on-surface-muted py-12"></p>
+      <ol id="lista" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md"></ol>
+    </section>
+
+    <section id="postulaciones" class="max-w-7xl mx-auto px-4 md:px-page-margin py-16 scroll-mt-24">
+      <div class="mb-gutter-lg">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-bronze-light">Mis postulaciones</h2>
+        <p class="font-body text-body-md text-on-surface-muted" id="post-sub">El estado de cada candidatura.</p>
+      </div>
+      <p id="post-vacio" class="hidden font-body text-body-md text-on-surface-muted">Todavía no hay candidaturas.</p>
+      <div id="tablero" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-gutter-md"></div>
+    </section>
+
+    <section id="guardadas" class="max-w-7xl mx-auto px-4 md:px-page-margin py-16 scroll-mt-24">
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-bronze-light">Guardadas</h2>
+      <p class="font-body text-body-md text-on-surface-muted mb-gutter-lg" id="guardadas-nota">Marcá ★ en una oferta para tenerla aquí.</p>
+      <p id="guardadas-vacio" class="font-body text-body-md text-on-surface-muted">Todavía no guardaste ninguna.</p>
+      <ol id="lista-guardadas" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md"></ol>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 md:px-page-margin pb-16">
+      <details class="bg-surface/80 border border-steel-blue/45 rounded-lg p-gutter-md">
+        <summary class="cursor-pointer font-title text-title-md text-on-surface">Estado de las fuentes</summary>
+        <div class="overflow-x-auto mt-gutter-md">
+          <table class="w-full font-body text-body-sm">
+            <thead class="text-left text-on-surface-muted">
+              <tr><th class="py-2 pr-4">Fuente</th><th class="py-2 pr-4">Última lectura</th><th class="py-2 pr-4 text-right">Ofertas</th><th class="py-2 pr-4 text-right">Fallos</th><th class="py-2">Error</th></tr>
+            </thead>
+            <tbody id="fuentes" class="divide-y divide-steel-blue/30"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-steel-blue/25 bg-midnight-abyss/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 md:px-page-margin py-8 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span class="font-body text-body-sm text-on-surface-muted">Mi Agente · People &amp; Technology · Carolina Kaechele · Demo con datos ficticios. El encaje es una estimación para ordenar: leé siempre la oferta.</span>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../index.html" class="font-body text-body-sm text-on-surface-muted hover:text-gold">Portfolio</a>
+        <a href="#inicio" class="font-body text-body-sm text-on-surface-muted hover:text-gold">Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="modal-perfil" class="fixed inset-0 z-50 hidden items-center justify-center bg-midnight-abyss/80 p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-perfil-titulo">
+    <div class="bg-surface border border-steel-blue/60 rounded-xl p-gutter-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto flex flex-col gap-gutter-lg">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h3 id="modal-perfil-titulo" class="font-headline text-headline-md text-bronze-light">Mi perfil de búsqueda</h3>
+          <p class="font-body text-body-sm text-on-surface-muted" id="modal-perfil-sub">Carolina · HR · Software Development · Data Protection</p>
+        </div>
+        <button type="button" data-cerrar-perfil aria-label="Cerrar" class="w-9 h-9 shrink-0 rounded-md bg-surface-elevated border border-steel-blue/50 text-on-surface-muted hover:text-gold flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+      <ul id="modal-perfiles" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"></ul>
+      <p class="font-body text-body-sm text-on-surface-muted">Los perfiles, palabras clave y zona se configuran en el repositorio del radar.</p>
+    </div>
+  </div>
+
+  <script src="data/demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

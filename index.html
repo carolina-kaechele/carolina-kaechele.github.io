@@ -236,7 +236,7 @@ nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:cent
 .foot .fbg{position:absolute;inset:0;background:url(img/hero.webp) center 55%/cover no-repeat;opacity:.85;pointer-events:none}
 
 .foot>*:not(.fbg){position:relative;z-index:1}
-.foot small{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:400;letter-spacing:0;color:#d4a853}
+.foot small{font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#d4a853;text-shadow:0 0 10px #06111f}
 .soc{display:flex;gap:22px}
 .soc a{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#10243fe6;color:#d4a853;border:1px solid #d4a85355;box-shadow:0 4px 14px -8px #000c}
 .soc a:hover{background:#d4a853;color:#0a1a2f}
@@ -260,7 +260,7 @@ const P=[
  {c:'rrhh',f:1,i:'radar',g:'own',img:'img/p/radar.webp',t:'Radar de empleo con IA',sh:['Reúne ofertas, las puntúa según mi perfil y prepara un CV adaptado que solo se envía con mi OK.','Reuneix ofertes, les puntua segons el meu perfil i prepara un CV adaptat que només s\'envia amb el meu OK.'],st:['En uso','En ús'],
   pr:['Buscar trabajo obliga a revisar a diario muchos portales, adaptar el CV a cada oferta y llevar la cuenta de dónde te has postulado. Es mucho trabajo repetitivo y se escapan oportunidades.','Buscar feina obliga a revisar cada dia molts portals, adaptar el CV a cada oferta i portar el compte d\'on t\'has presentat. És molta feina repetitiva i s\'escapen oportunitats.'],
   so:['Un radar que reúne las ofertas que encajan con mi perfil y las puntúa. Con un botón genera un CV y una carta adaptados sin inventar nada y, tras mi aprobación, envía la candidatura y la pasa a un tablero de seguimiento. Diseñado con criterios de RGPD y del Reglamento de IA.','Un radar que reuneix les ofertes que encaixen amb el meu perfil i les puntua. Amb un botó genera un CV i una carta adaptats sense inventar res i, després de la meva aprovació, envia la candidatura i la passa a un tauler de seguiment. Dissenyat amb criteris de l\'RGPD i del Reglament d\'IA.'],
-  k:'Claude (agentes y tareas programadas), automatización de navegador, generación de documentos, tablero de datos',d:'radar.html',dl:['Ver demo','Veure demo']},
+  k:'Claude (agentes y tareas programadas), automatización de navegador, generación de documentos, tablero de datos',d:'radar/index.html',dl:['Ver demo','Veure demo']},
  {c:'rrhh',f:1,i:'hr',g:'edu',img:'img/p/nexova.webp',t:'Nexova, Talent Pipeline Tracker',sh:['Seguimiento de candidaturas por etapa, con filtros, notas y web pública de registro de talento.','Seguiment de candidatures per etapa, amb filtres, notes i web pública de registre de talent.'],pr:['Un equipo de selección que lleva muchas candidaturas a la vez pierde de vista en qué etapa está cada persona.','Un equip de selecció que porta moltes candidatures alhora perd de vista en quina etapa és cada persona.'],so:['Tracker del pipeline con filtros por estado y etapa, búsqueda y notas, con inicio de sesión, más web pública de registro de talento y API propia.','Tracker del pipeline amb filtres per estat i etapa, cerca i notes, amb inici de sessió, més web pública de registre de talent i API pròpia.'],st:['Bootcamp, en curso','Bootcamp, en curs'],
   es:'Plataforma para una consultora de selección ficticia: web pública con registro de talento, backoffice interno, API propia con inicio de sesión y un tracker del pipeline de candidaturas con filtros, búsqueda y notas.',
   ca:'Plataforma per a una consultora de selecció fictícia: web pública amb registre de talent, backoffice intern, API pròpia amb inici de sessió i un tracker del pipeline de candidatures amb filtres, cerca i notes.',
@@ -346,7 +346,7 @@ const T=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const bi=(a,b)=>`<span class="es">${esc(a)}</span><span class="ca">${esc(b)}</span>`;
-const links=p=>`${p.d?`<a href="${p.d}">${bi(...(p.dl||['Ver en vivo','Veure en viu']))}</a>`:''}${p.r?`<a href="${GH+p.r}">${bi(p.r2?'Código turnos':'Código',p.r2?'Codi torns':'Codi')}</a>`:''}${p.rf?`<a href="${p.rf}">${bi('Código','Codi')}</a>`:''}${p.r2?`<a href="${GH+p.r2}">${bi('Código triaje','Codi triatge')}</a>`:''}`;
+const links=p=>`${p.ap?`<a href="${p.ap}" target="_blank" rel="noopener">${bi('Ver el panel','Veure el panell')}</a>`:''}${p.d?`<a href="${p.d}">${bi(...(p.dl||['Ver en vivo','Veure en viu']))}</a>`:''}${p.r?`<a href="${GH+p.r}">${bi(p.r2?'Código turnos':'Código',p.r2?'Codi torns':'Codi')}</a>`:''}${p.rf?`<a href="${p.rf}">${bi('Código','Codi')}</a>`:''}${p.r2?`<a href="${GH+p.r2}">${bi('Código triaje','Codi triatge')}</a>`:''}`;
 const GR=[['own','Propios','Propis','Ideas mías, que uso o estoy construyendo','Idees meves, que faig servir o estic construint'],
  ['team','En equipo','En equip','Proyectos colaborativos','Projectes col·laboratius'],
  ['edu','Formación','Formació','Bootcamp de AI Engineering y curso de Flutter, sobre empresas ficticias','Bootcamp d\'AI Engineering i curs de Flutter, sobre empreses fictícies']];

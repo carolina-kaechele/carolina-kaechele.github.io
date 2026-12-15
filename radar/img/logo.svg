@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mi Agente">
+  <rect width="64" height="64" rx="14" fill="#0B1426"/>
+  <path d="M30 55C24.5 47.5 14 39 14 28.5a16 16 0 0 1 32 0C46 39 35.5 47.5 30 55Z" fill="#E3A93B"/>
+  <path d="M30 18.5c1 5.6 3.3 8.4 9 9.5-5.7 1.1-8 3.9-9 9.5-1-5.6-3.3-8.4-9-9.5 5.7-1.1 8-3.9 9-9.5Z" fill="#0B1426"/>
+  <g fill="none" stroke="#E3A93B" stroke-width="3.6" stroke-linecap="round">
+    <path d="M44.5 12.5a9 9 0 0 1 6.5 6.5"/>
+    <path d="M46 6a15.5 15.5 0 0 1 11.5 11.5"/>
+  </g>
+</svg>
